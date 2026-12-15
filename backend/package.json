@@ -1,0 +1,22 @@
+{
+  "name": "tukangin-backend",
+  "version": "1.0.0",
+  "description": "REST API Backend - Sistem Informasi Pencarian Jasa Tukang Bangunan Bandar Lampung",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^9.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.5.0",
+    "mysql2": "^3.6.5",
+    "nodemailer": "^10.6.2"
+  }
+}

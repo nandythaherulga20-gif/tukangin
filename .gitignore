@@ -1,0 +1,10 @@
+node_modules/
+.env
+.env.*
+backend/uploads/*
+!backend/uploads/.gitkeep
+frontend/dist/
+*.log
+
+README.md
+CATATAN_TAMPILAN.md
