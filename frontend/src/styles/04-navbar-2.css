@@ -1,0 +1,10 @@
+
+@media (max-width: 760px) {
+  .navbar .navbar-inner {
+    border-radius: 26px;
+    padding: 10px 14px;
+  }
+  .brand-tagline {
+    display: none;
+  }
+}

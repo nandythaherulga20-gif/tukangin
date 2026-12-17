@@ -1,0 +1,100 @@
+/* ---------- Navbar (kapsul melayang) ---------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding: 14px 0 0;
+  background: transparent;
+  color: var(--navy);
+}
+
+.navbar .navbar-inner {
+  width: calc(100% - 32px);
+  max-width: 1180px;
+  margin: 0 auto;
+  min-height: 64px;
+  padding: 8px 10px 8px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(15, 43, 76, 0.06);
+  border-radius: 999px;
+  box-shadow: 0 10px 30px rgba(15, 43, 76, 0.08);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-logo {
+  height: 44px;
+  width: auto;
+  display: block;
+}
+
+.brand-tagline {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding-left: 12px;
+  border-left: 1px solid var(--border-strong);
+  line-height: 1.25;
+  max-width: 170px;
+}
+
+/* dipertahankan untuk kompatibilitas */
+.brand-icon {
+  background: var(--navy);
+  color: #fff;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text);
+  transition: background 0.15s, color 0.15s;
+}
+
+.nav-link:hover {
+  background: var(--sky-100);
+  color: var(--navy);
+}
+
+.nav-link.active {
+  background: var(--sky-200);
+  color: var(--navy);
+}
+
+.nav-user-pill {
+  background: var(--sky-100);
+  color: var(--navy);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+}

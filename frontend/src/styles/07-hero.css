@@ -1,0 +1,96 @@
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  color: var(--navy);
+  padding: 44px 0 28px;
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 48px;
+  align-items: center;
+}
+
+/* bola-bola lembut dekoratif */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #FFFFFF 0%, #D9E8F7 38%, #A9C6E5 100%);
+  box-shadow: inset -6px -8px 18px rgba(80, 122, 170, 0.22), 0 18px 40px rgba(80, 122, 170, 0.14);
+  pointer-events: none;
+}
+
+.orb-1 { width: 96px; height: 96px; left: -34px; top: 38%; opacity: 0.85; }
+.orb-2 { width: 210px; height: 210px; right: -80px; top: 52%; opacity: 0.8; }
+.orb-3 { width: 44px; height: 44px; left: 47%; top: 14px; opacity: 0.9; }
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--navy-light);
+  margin-bottom: 14px;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  width: 28px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--orange);
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 3.8vw, 3.05rem);
+  font-weight: 800;
+  margin-bottom: 14px;
+  line-height: 1.12;
+  color: var(--navy);
+}
+
+.hero p {
+  font-size: 1.03rem;
+  color: var(--text-muted);
+  max-width: 560px;
+  margin-bottom: 26px;
+}
+
+.search-box {
+  background: #FFFFFF;
+  padding: 10px;
+  border-radius: 28px;
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 8px;
+  max-width: 640px;
+  box-shadow: 0 16px 44px rgba(15, 43, 76, 0.12);
+  border: 1px solid rgba(15, 43, 76, 0.05);
+}
+
+.search-box > .form-control:first-child {
+  grid-column: 1 / -1;
+}
+
+.search-box .form-control {
+  border: 1px solid transparent;
+  background: var(--sky-50);
+  border-radius: 999px;
+  padding: 12px 18px;
+}
+
+.search-box .form-control:focus {
+  background: #fff;
+}
+
+.search-box .btn {
+  padding-left: 28px;
+  padding-right: 28px;
+}

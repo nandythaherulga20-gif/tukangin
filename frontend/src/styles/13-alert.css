@@ -1,0 +1,26 @@
+/* ---------- Alert ---------- */
+.alert {
+  padding: 13px 18px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 16px;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.alert-error {
+  background: var(--danger-bg);
+  color: #991B1B;
+  border: 1px solid #FECACA;
+}
+
+.alert-success {
+  background: var(--success-bg);
+  color: #166534;
+  border: 1px solid #BBF7D0;
+}
+
+.alert-info {
+  background: var(--sky-100);
+  color: #17407A;
+  border: 1px solid var(--sky-300);
+}

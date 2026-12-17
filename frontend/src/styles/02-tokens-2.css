@@ -1,0 +1,94 @@
+:root {
+  /* Brand */
+  --navy: #0F2B4C;
+  --navy-dark: #081D36;
+  --navy-light: #1B4272;
+  --orange: #F5B800;            /* aksen kuning (nama variabel lama dipertahankan) */
+  --orange-hover: #8A5A00;      /* versi gelap: aman untuk teks di atas putih */
+  --orange-light: #FFF3C4;
+  --accent-strong: #E0A400;
+  --accent-soft: #FFF9E6;
+  --accent-border: #F3DD9A;
+
+  /* Biru lembut (nuansa referensi) */
+  --sky-50: #F3F7FC;
+  --sky-100: #EAF1F8;
+  --sky-200: #DCE8F5;
+  --sky-300: #BCD3EA;
+  --sky-400: #9DBEDF;
+
+  /* Netral */
+  --bg: #EDF2F8;
+  --surface: #FFFFFF;
+  --text: #1F2A3C;
+  --text-muted: #5E6B7D;
+  --border: #DEE6EF;
+  --border-strong: #C9D5E3;
+
+  /* Status */
+  --success: #15803D;
+  --success-bg: #DCFCE7;
+  --warning: #B45309;
+  --warning-bg: #FEF3C7;
+  --danger: #B91C1C;
+  --danger-bg: #FEE2E2;
+  --info: #1D4ED8;
+  --info-bg: #DBEAFE;
+
+  /* Bentuk */
+  --radius: 22px;
+  --radius-sm: 14px;
+  --shadow: 0 1px 2px rgba(15, 43, 76, 0.04), 0 6px 22px rgba(15, 43, 76, 0.06);
+  --shadow-lg: 0 18px 48px rgba(15, 43, 76, 0.14);
+  --ring: 0 0 0 4px rgba(27, 66, 114, 0.14);
+
+  --font-head: 'Archivo', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(900px 500px at 8% -5%, #F8FBFF 0%, transparent 60%),
+    radial-gradient(800px 600px at 100% 30%, #E3EDF8 0%, transparent 60%);
+  background-attachment: fixed;
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-head);
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--navy-light);
+  outline-offset: 2px;
+}
+
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px;
+}

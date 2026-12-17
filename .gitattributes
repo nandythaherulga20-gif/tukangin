@@ -1,0 +1,5 @@
+# Satukan akhir baris ke LF agar diff bersih di Windows maupun macOS/Linux.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.woff2 binary

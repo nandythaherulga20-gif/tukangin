@@ -1,0 +1,32 @@
+/* ---------- Cards ---------- */
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 1px solid rgba(15, 43, 76, 0.05);
+  box-shadow: var(--shadow);
+  padding: 24px;
+}
+
+.tukang-card {
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.tukang-card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-3px);
+}
+
+.avatar {
+  flex: 0 0 auto;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--sky-200);
+  color: var(--navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 1.15rem;
+}

@@ -1,0 +1,41 @@
+.layanan-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.layanan-body {
+  padding: 14px 12px 12px;
+}
+
+.layanan-body h3 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+
+.layanan-body p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+
+@media (max-width: 980px) {
+  .layanan-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .layanan-grid {
+    grid-template-columns: 1fr;
+  }
+}

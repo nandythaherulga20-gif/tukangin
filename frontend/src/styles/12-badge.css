@@ -1,0 +1,16 @@
+/* ---------- Badge ---------- */
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.badge-warning { background: var(--warning-bg); color: #92400E; }
+.badge-info { background: var(--info-bg); color: #1E40AF; }
+.badge-success { background: var(--success-bg); color: #166534; }
+.badge-danger { background: var(--danger-bg); color: #991B1B; }
+.badge-navy { background: var(--sky-100); color: var(--navy); }
+.badge-orange { background: var(--orange-light); color: #7A5200; }

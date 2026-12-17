@@ -1,0 +1,230 @@
+{
+ "01": {
+  "status": "selesai",
+  "bukti": "tabel pengguna, POST /auth/register (migrasi 001, controllers/auth/register.js)"
+ },
+ "02": {
+  "status": "selesai",
+  "bukti": "bcryptjs cost 10, salt per hash (register.js, password.js)"
+ },
+ "03": {
+  "status": "sebagian",
+  "bukti": "hanya email; belum ada kolom/jalur nama pengguna"
+ },
+ "04": {
+  "status": "selesai",
+  "bukti": "utils/passwordPolicy.js dipakai register, ganti password, admin buat tukang; tests/unit/passwordPolicy.test.js"
+ },
+ "05": {
+  "status": "selesai",
+  "bukti": "services/kunci.js, tabel akun_keamanan; tests/api/auth.test.js (kunci 5x gagal, buka otomatis, reset)"
+ },
+ "06": {
+  "status": "selesai",
+  "bukti": "tabel riwayat_login (waktu, ip, perangkat, hasil); halaman Akun Saya dan Admin > Log Login"
+ },
+ "08": {
+  "status": "selesai",
+  "bukti": "controllers/auth/password.js; menolak sandi lama salah, sama, atau lemah; mencabut sesi lain"
+ },
+ "09": {
+  "status": "selesai",
+  "bukti": "tabel sesi_login, JWT memuat sid, kedaluwarsa dari jam DB, POST /auth/keluar-semua"
+ },
+ "11": {
+  "status": "selesai",
+  "bukti": "PATCH /admin/users/:id/status wajib alasan; tabel riwayat_status_akun; tests/api/akunAdmin.test.js"
+ },
+ "12": {
+  "status": "selesai",
+  "bukti": "tests/api/sqlInjection.test.js: 9 payload di login, pencarian, id, registrasi"
+ },
+ "15": {
+  "status": "sebagian",
+  "bukti": "ProtectedRoute menurut peran (bukan tabel izin)"
+ },
+ "16": {
+  "status": "selesai",
+  "bukti": "middleware authorize di semua rute /admin, /tukang, /pesanan; tests/api/hakAkses.test.js (88 kasus)"
+ },
+ "18": {
+  "status": "selesai",
+  "bukti": "customer/tukang hanya melihat pesanan miliknya (controllers/pesanan/baca.js); diuji"
+ },
+ "20": {
+  "status": "selesai",
+  "bukti": "docs/MATRIKS_HAK_AKSES.md + tests/api/hakAkses.test.js, uji positif dan negatif"
+ },
+ "23": {
+  "status": "selesai",
+  "bukti": "docs/ERD.md dihasilkan dari database (npm run docs:db)"
+ },
+ "24": {
+  "status": "selesai",
+  "bukti": "docs/KAMUS_DATA.md dihasilkan dari database"
+ },
+ "25": {
+  "status": "selesai",
+  "bukti": "database/migrations/001-009 + scripts/migrate.js (tabel schema_migrations, checksum)"
+ },
+ "26": {
+  "status": "sebagian",
+  "bukti": "16 foreign key dengan aturan CASCADE/SET NULL/RESTRICT; alasan tiap aturan belum ditulis"
+ },
+ "27": {
+  "status": "selesai",
+  "bukti": "CHECK (rating 1-5, pengalaman >= 0), UNIQUE (email, ulasan per pesanan, keahlian), ENUM, NOT NULL"
+ },
+ "29": {
+  "status": "sebagian",
+  "bukti": "kategori_keahlian sebagai tabel acuan; status masih ENUM"
+ },
+ "30": {
+  "status": "sebagian",
+  "bukti": "kategori: daftar, tambah, ubah, hapus; belum ada pencarian"
+ },
+ "37": {
+  "status": "selesai",
+  "bukti": "alur baru>diproses>selesai/dibatalkan dengan UPDATE bersyarat (controllers/admin/pesanan.js); diuji"
+ },
+ "40": {
+  "status": "sebagian",
+  "bukti": "register dan admin buat tukang memakai transaksi dengan rollback; belum diuji kegagalan di tengah proses"
+ },
+ "45": {
+  "status": "sebagian",
+  "bukti": "laporan audit dan log login menggabung tabel dengan penyaring tanggal; belum untuk data bisnis"
+ },
+ "46": {
+  "status": "sebagian",
+  "bukti": "peringkat tukang berdasarkan rata-rata rating (GROUP BY)"
+ },
+ "47": {
+  "status": "sebagian",
+  "bukti": "ringkasan admin dari query agregat, bukan dari VIEW"
+ },
+ "51": {
+  "status": "sebagian",
+  "bukti": "filter laporan memakai placeholder dan daftar putih; diuji sebagian"
+ },
+ "54": {
+  "status": "selesai",
+  "bukti": "tabel audit_perubahan (nilai_lama, nilai_baru, aktor)"
+ },
+ "55": {
+  "status": "selesai",
+  "bukti": "11 trigger pada pesanan, profil_tukang, kategori_keahlian, pengguna (migrasi 006-008); tests/api/audit*.test.js"
+ },
+ "56": {
+  "status": "selesai",
+  "bukti": "tabel log_aktivitas via middleware/aktivitas.js (rute templat, tanpa data pribadi)"
+ },
+ "57": {
+  "status": "selesai",
+  "bukti": "tabel log_error + satu baris JSON ke konsol (services/errorLog.js); diuji"
+ },
+ "59": {
+  "status": "selesai",
+  "bukti": "halaman Admin > Audit Perubahan: siapa mengubah apa, filter tabel dan rentang tanggal"
+ },
+ "60": {
+  "status": "selesai",
+  "bukti": "GET /admin/log/mencurigakan: IP dengan banyak kegagalan dan akun terkunci; panel di Log Login; diuji"
+ },
+ "62": {
+  "status": "sebagian",
+  "bukti": "validasi tukang dan perubahan status pesanan tercatat dengan pelaku dan catatan"
+ },
+ "79": {
+  "status": "selesai",
+  "bukti": "docs/RENCANA_UJI.md berisi daftar uji dan hasil nyata"
+ },
+ "80": {
+  "status": "selesai",
+  "bukti": "README.md: arsitektur, pemasangan, konfigurasi, pemecahan masalah"
+ },
+ "117": {
+  "status": "selesai",
+  "bukti": "GET /api/health memeriksa database dan versi skema; halaman /status"
+ },
+ "129": {
+  "status": "sebagian",
+  "bukti": "endpoint REST untuk kategori, tukang, pesanan, ulasan; CRUD penuh baru pada kategori"
+ },
+ "131": {
+  "status": "selesai",
+  "bukti": "docs/API.md dengan contoh pemanggilan"
+ },
+ "137": {
+  "status": "selesai",
+  "bukti": "express-rate-limit: login/register dan seluruh /api (middleware/security.js)"
+ },
+ "138": {
+  "status": "sebagian",
+  "bukti": "tests/api memeriksa kode status dan bentuk respons; belum skema kontrak formal"
+ },
+ "140": {
+  "status": "selesai",
+  "bukti": "CSRF double-submit (middleware/csrf.js); diuji"
+ },
+ "141": {
+  "status": "selesai",
+  "bukti": "React meng-escape keluaran; 0 pemakaian dangerouslySetInnerHTML/innerHTML; helmet"
+ },
+ "142": {
+  "status": "selesai",
+  "bukti": "seluruh query memakai placeholder ?; interpolasi hanya potongan SQL tetap; diuji dengan payload SQLi"
+ },
+ "144": {
+  "status": "selesai",
+  "bukti": "multer: tipe, ukuran 2 MB, magic bytes, nama acak, maks 20 foto per tukang"
+ },
+ "145": {
+  "status": "selesai",
+  "bukti": "helmet; cookie HttpOnly, SameSite=Lax, Secure di produksi"
+ },
+ "146": {
+  "status": "selesai",
+  "bukti": "rahasia di backend/.env, divalidasi config/env.js, .gitignore diperbaiki"
+ },
+ "147": {
+  "status": "sebagian",
+  "bukti": "npm audit: 0 kerentanan backend dan frontend; pemeriksaan manual belum didokumentasikan penuh"
+ },
+ "154": {
+  "status": "sebagian",
+  "bukti": "penyaringan sisi server pada pencarian tukang dan log; paginasi baru pada log"
+ },
+ "157": {
+  "status": "sebagian",
+  "bukti": "CSS responsif dan label aria dasar; belum diaudit aksesibilitas"
+ },
+ "161": {
+  "status": "sebagian",
+  "bukti": "npm run setup membuat database dan menjalankan migrasi; belum memasang dependensi dan build"
+ },
+ "162": {
+  "status": "selesai",
+  "bukti": "mode development/test/production berbeda: database *_test dipaksa, validasi produksi lebih ketat"
+ },
+ "163": {
+  "status": "sebagian",
+  "bukti": "trigger diuji otomatis; belum ada prosedur/fungsi tersimpan"
+ },
+ "164": {
+  "status": "sebagian",
+  "bukti": "alur auth, pesanan, admin diuji lewat HTTP; belum ada uji antarmuka"
+ },
+ "165": {
+  "status": "sebagian",
+  "bukti": "npm test menjalankan seluruh uji backend; frontend belum punya uji"
+ },
+ "166": {
+  "status": "sebagian",
+  "bukti": "CHANGELOG.md dan commit di cabang perbaikan-kontrak; belum ada tag rilis"
+ },
+ "167": {
+  "status": "sebagian",
+  "bukti": "log_error dan GET /admin/log/error; belum ada pemberitahuan ke pengelola"
+ }
+}

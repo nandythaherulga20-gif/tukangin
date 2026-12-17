@@ -1,5 +1,5 @@
 const nodemailer = require('nodemailer');
-require('dotenv').config({ path: require('path').join(__dirname, '..', '.env') });
+const { config } = require('../config/env');
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -20,9 +20,9 @@ function cleanHeader(str) {
  */
 async function sendNewOrderNotification(orderData) {
   try {
-    const adminEmail = process.env.ADMIN_EMAIL || 'admin@tukangin.id';
-    const smtpUser = process.env.SMTP_USER;
-    const smtpPass = process.env.SMTP_PASS;
+    const adminEmail = config.kontakAdmin.email || 'admin@tukangin.id';
+    const smtpUser = config.smtp.user;
+    const smtpPass = config.smtp.pass;
 
     if (!smtpUser || !smtpPass) {
       console.log(
@@ -33,9 +33,9 @@ async function sendNewOrderNotification(orderData) {
     }
 
     const transporter = nodemailer.createTransport({
-      host: process.env.SMTP_HOST || 'smtp.gmail.com',
-      port: parseInt(process.env.SMTP_PORT, 10) || 587,
-      secure: parseInt(process.env.SMTP_PORT, 10) === 465,
+      host: config.smtp.host,
+      port: config.smtp.port,
+      secure: config.smtp.port === 465,
       auth: {
         user: smtpUser,
         pass: smtpPass,

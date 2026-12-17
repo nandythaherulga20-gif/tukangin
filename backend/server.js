@@ -1,97 +1,31 @@
-require('dotenv').config();
-const express = require('express');
-const cors = require('cors');
-const helmet = require('helmet');
-const rateLimit = require('express-rate-limit');
-const path = require('path');
-const fs = require('fs');
-const apiRoutes = require('./routes/api');
+// Titik masuk backend: memeriksa konfigurasi, database, dan versi skema sebelum menerima permintaan.
+const { config } = require('./config/env');
+const pool = require('./config/db');
+const { buatApp } = require('./app');
 
-const app = express();
-const PORT = process.env.PORT || 5000;
-
-// Ensure uploads/proyek directory exists
-const proyekUploadDir = path.join(__dirname, 'uploads', 'proyek');
-if (!fs.existsSync(proyekUploadDir)) {
-  fs.mkdirSync(proyekUploadDir, { recursive: true });
+async function mulai() {
+  const info = await pool.cekKoneksi().catch((err) => {
+    console.error(`[Tukangin API] Tidak bisa terhubung ke database "${config.db.database}" di ${config.db.host}:${config.db.port}`);
+    console.error(`  Penyebab: ${err.code || ''} ${err.message}`);
+    console.error('  Periksa DB_HOST/DB_USER/DB_PASS/DB_NAME di backend/.env dan pastikan MySQL/MariaDB berjalan.');
+    process.exit(1);
+  });
+  const versi = await pool.versiSkema();
+  if (!versi) {
+    console.error('[Tukangin API] Skema database belum dibuat. Jalankan: npm run migrate');
+    process.exit(1);
+  }
+  const server = buatApp().listen(config.port, () => {
+    console.log(`[Tukangin API] http://localhost:${config.port}/api  (mode ${config.mode}, DB ${info.db}, skema ${versi})`);
+  });
+  server.on('error', (err) => {
+    console.error(err.code === 'EADDRINUSE' ? `[Tukangin API] Port ${config.port} sudah dipakai proses lain` : err);
+    process.exit(1);
+  });
+  const matikan = () => server.close(() => pool.end().then(() => process.exit(0)));
+  process.on('SIGINT', matikan);
+  process.on('SIGTERM', matikan);
 }
 
-// Middleware
-const allowedOrigins = (process.env.CORS_ORIGINS || 'http://localhost:3000')
-  .split(',')
-  .map((s) => s.trim())
-  .filter(Boolean);
-
-app.use(
-  helmet({
-    crossOriginResourcePolicy: { policy: 'cross-origin' },
-  })
-);
-app.use(
-  cors({
-    origin: (origin, cb) => {
-      if (!origin || allowedOrigins.includes(origin)) {
-        return cb(null, true);
-      }
-      return cb(new Error('Origin tidak diizinkan oleh CORS'));
-    },
-    credentials: true,
-  })
-);
-app.use(express.json({ limit: '100kb' }));
-app.use(express.urlencoded({ extended: true, limit: '100kb' }));
-
-const apiLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 300,
-  standardHeaders: true,
-  legacyHeaders: false,
-  message: { success: false, message: 'Terlalu banyak permintaan. Coba lagi nanti.' },
-});
-
-const authLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 15,
-  standardHeaders: true,
-  legacyHeaders: false,
-  message: { success: false, message: 'Terlalu banyak percobaan login/registrasi. Coba lagi 15 menit lagi.' },
-});
-
-app.use('/api/auth/login', authLimiter);
-app.use('/api/auth/register', authLimiter);
-app.use('/api', apiLimiter);
-
-// Static uploads
-app.use(
-  '/uploads',
-  express.static(path.join(__dirname, 'uploads'), {
-    setHeaders: (res) => {
-      res.setHeader('X-Content-Type-Options', 'nosniff');
-    },
-  })
-);
-
-// API Routes
-app.use('/api', apiRoutes);
-
-// Health check
-app.get('/api/health', (req, res) => {
-  res.json({ success: true, message: 'Tukangin API berjalan', timestamp: new Date().toISOString() });
-});
-
-// Error handling (including Multer file upload errors)
-app.use((err, req, res, next) => {
-  if (err && err.code === 'LIMIT_FILE_SIZE') {
-    return res.status(400).json({ success: false, message: 'Ukuran file maksimal 2 MB' });
-  }
-  if (err && err.message && err.message.includes('Format file')) {
-    return res.status(400).json({ success: false, message: err.message });
-  }
-  console.error('Unhandled error:', err);
-  res.status(500).json({ success: false, message: 'Kesalahan server internal' });
-});
-
-app.listen(PORT, () => {
-  console.log(`[Tukangin API] Server berjalan di http://localhost:${PORT}`);
-  console.log(`[Tukangin API] Endpoints: http://localhost:${PORT}/api`);
-});
+process.on('unhandledRejection', (err) => console.error('[Tukangin API] unhandledRejection:', err));
+mulai();

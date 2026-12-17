@@ -1,0 +1,95 @@
+/* ---------- Seksi Beranda ---------- */
+.section-block {
+  padding-top: 64px;
+  text-align: center;
+}
+
+.section-eyebrow {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.section-heading {
+  font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+  font-weight: 800;
+  color: var(--navy);
+  margin: 0 auto 32px;
+  max-width: 900px;
+  line-height: 1.2;
+}
+
+/* Cara kerja */
+.steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  text-align: left;
+}
+
+.step {
+  background: #fff;
+  border-radius: var(--radius);
+  border: 1px solid rgba(15, 43, 76, 0.05);
+  box-shadow: var(--shadow);
+  padding: 26px 26px 28px;
+}
+
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--sky-200);
+  color: var(--navy);
+  font-family: var(--font-head);
+  font-size: 0.88rem;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+.step h3 {
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+.step p {
+  color: var(--text-muted);
+  font-size: 0.93rem;
+}
+
+/* Layanan */
+.layanan-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  text-align: left;
+}
+
+.layanan-card {
+  background: #fff;
+  border: 1px solid rgba(15, 43, 76, 0.05);
+  border-radius: 26px;
+  padding: 10px 10px 8px;
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.layanan-card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-3px);
+}
+
+.layanan-photo {
+  aspect-ratio: 4 / 3;
+  background: var(--sky-200);
+  overflow: hidden;
+  border-radius: 18px;
+}

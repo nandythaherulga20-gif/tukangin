@@ -1,0 +1,23 @@
+/* Halaman autentikasi */
+.auth-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.auth-brand img {
+  height: 44px;
+  width: 44px;
+  border-radius: 12px;
+}
+
+.auth-brand span {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
