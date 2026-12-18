@@ -14,6 +14,7 @@ function buatApp() {
     index: false, dotfiles: 'deny',
     setHeaders: (res) => res.setHeader('X-Content-Type-Options', 'nosniff'),
   }));
+  app.get('/', (req, res) => res.json({ success: true, message: 'Tukangin API berjalan', api: '/api/health' }));
   app.use('/api', routes);
   app.use(tidakDitemukan);
   app.use(errorHandler);

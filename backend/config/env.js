@@ -58,7 +58,7 @@ const config = {
   sesi: { secret, ms: sesiMs || 432e5, detik: Math.floor((sesiMs || 432e5) / 1000), teks: durasiSesi },
   cors: (process.env.CORS_ORIGINS || 'http://localhost:3000,http://127.0.0.1:3000').split(',').map((s) => s.trim()).filter(Boolean),
   login: { maksGagal: angka('LOGIN_MAKS_GAGAL', 5, { min: 2, maks: 50 }), kunciMenit: angka('LOGIN_KUNCI_MENIT', 15, { min: 1, maks: 1440 }) },
-  batasan: { auth: angka('RATE_AUTH_MAKS', mode === 'test' ? 10000 : 15), api: angka('RATE_API_MAKS', mode === 'test' ? 100000 : 300) },
+  batasan: { auth: mode === 'test' ? 10000 : angka('RATE_AUTH_MAKS', 15), api: mode === 'test' ? 100000 : angka('RATE_API_MAKS', 300) },
   smtp: { host: process.env.SMTP_HOST || 'smtp.gmail.com', port: angka('SMTP_PORT', 587), user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
   kontakAdmin: { phone: process.env.ADMIN_CONTACT_PHONE || '', whatsapp: process.env.ADMIN_CONTACT_WHATSAPP || '', email: process.env.ADMIN_EMAIL || '' },
 };
